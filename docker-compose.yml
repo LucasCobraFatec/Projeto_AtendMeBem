@@ -1,0 +1,18 @@
+version: '3.8' # Versão do Docker Compose que estamos usando
+
+services: # Aqui listamos todos os containers que queremos criar
+  db: # Nome do nosso serviço de banco de dados
+    image: postgres:15-alpine # A imagem oficial do Postgres (versão leve)
+    container_name: atendmebem_db # Nome que o container terá no Docker
+    restart: always # Faz o banco reiniciar sozinho se falhar
+    ports:
+      - "5432:5432" # Mapeia a porta da sua máquina para a porta do container
+    environment:
+      POSTGRES_USER: postgres # Usuário do banco
+      POSTGRES_PASSWORD: mypassword # Senha do banco
+      POSTGRES_DB: atendmebem_auth # Nome do banco de dados
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Salva os dados no seu PC para não perder ao desligar o container
+
+volumes:
+  pgdata: # Cria um espaço seguro no HD para o banco salvar as informações
