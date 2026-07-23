@@ -23,4 +23,5 @@ jobs:
         working-directory: backend/auth-service
         run: |
           npm ci
+          npx prisma generate
           npm run build
